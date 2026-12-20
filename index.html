@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sillú · Asistente de citas por WhatsApp para negocios y profesionales</title>
-  <meta name="description" content="Sillú convierte el “ya voy” en una cita confirmada: aparta, confirma, recuerda y libera el cupo si el cliente no responde. Todo por WhatsApp, con página web, registro de clientes y campañas en Facebook e Instagram.">
-  <meta property="og:title" content="Sillú · El cliente no pierde el viaje y tu negocio no pierde el cupo">
-  <meta property="og:description" content="Asistente por WhatsApp para negocios y profesionales que trabajan con citas en Colombia.">
+  <title>Sillú · Asistente de citas y ventas por WhatsApp para negocios y profesionales</title>
+  <meta name="description" content="Sillú atiende a quien te pregunta por WhatsApp, le resuelve las dudas y le aparta la cita. Además la confirma, la recuerda y libera el cupo si el cliente no responde. Con página web y registro de clientes. Inscripción con 15 días de prueba incluidos.">
+  <meta property="og:title" content="Sillú · Vende, aparta y confirma por ti las 24 horas, los 7 días">
+  <meta property="og:description" content="Asistente de citas y ventas por WhatsApp para negocios y profesionales en Colombia. 15 días de prueba incluidos.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="scrolly.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,41 +21,43 @@
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#que-recibes">Qué recibes</a>
         <a href="#precio">Precio</a>
+        <a href="#bonos">Bonos</a>
         <a class="button button-small" href="https://wa.me/573114893782?text=Hola%2C%20quiero%20conocer%20Sill%C3%BA">Escríbenos</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- 1. La promesa -->
     <div class="hero">
       <div class="wrap">
         <div>
-          <p class="hero-kicker">Asistente por WhatsApp para negocios y profesionales que trabajan con citas</p>
-          <h1>El cliente no pierde el viaje y tu negocio no pierde el cupo.</h1>
-          <p class="hero-lead">Deja de quedarte esperando a quien dijo “ya voy”. Sillú aparta, confirma y recuerda cada cita por WhatsApp, y libera el cupo si el cliente no responde. Tú te dedicas a atender.</p>
+          <p class="hero-kicker">Asistente de citas y ventas por WhatsApp para negocios y profesionales</p>
+          <h1>Vende, aparta y confirma por ti <em>las 24 horas, los 7 días.</em></h1>
+          <p class="hero-lead hero-pain">Cada mensaje que no alcanzas a contestar puede ser un cliente que se va con otro. Cada “ya voy” que no llega es una hora que no vuelve.</p>
+          <p class="hero-lead">Ahora imagina trabajar tranquilo con Sillú, tu asistente de citas y tu vendedor en WhatsApp: responde precios, resuelve dudas, aparta citas y las confirma. Pruébalo 15 días con tus clientes de verdad antes de pagar la mensualidad.</p>
           <div class="hero-actions">
-            <a class="button" href="https://wa.me/573114893782?text=Hola%2C%20quiero%20conocer%20Sill%C3%BA">Escríbenos por WhatsApp</a>
+            <a class="button" href="https://wa.me/573114893782?text=Hola%2C%20quiero%20un%20cupo%20para%20instalar%20Sill%C3%BA%20en%20mi%20negocio">Quiero mi cupo</a>
             <a href="#que-recibes">Ver todo lo que recibes</a>
           </div>
         </div>
 
         <figure style="margin: 0">
-          <div class="chat" role="img" aria-label="Ejemplo de conversación: el asistente le pide a Ana confirmar su turno de las 4:00 p. m., ella confirma con un botón y 20 minutos antes le pregunta cómo va; Ana responde que va en camino.">
-            <div class="chat-title">Tu negocio<small>Asistente de citas</small></div>
+          <div class="chat" role="img" aria-label="Ejemplo de conversación: Ana pregunta cuánto vale el semipermanente; el asistente le dice el precio, le ofrece dos horas y le aparta la cita de las 4:00 p. m. Antes de la hora le pregunta cómo va, y Ana responde que va en camino.">
+            <div class="chat-title">Tu negocio<small>Asistente de citas y ventas</small></div>
             <div class="chat-body">
+              <div class="bubble out">Hola, ¿cuánto vale el semipermanente?</div>
+              <div class="bubble">Vale $45.000 y dura de 2 a 3 semanas sin perder el brillo 💅 ¿Para cuándo lo quieres?</div>
+              <div class="bubble out">Hoy en la tarde</div>
               <div class="bubble">
-                💅 Hola Ana, Carolina te apartó turno hoy a las 4:00 p. m. ¿Confirmas?
-                <div class="bubble-actions"><span>Sí, ahí estaré</span><span>No puedo</span></div>
+                Con Carolina hay espacio hoy a la 1:00 p. m. o a las 4:00 p. m. ¿Cuál te sirve?
+                <div class="bubble-actions"><span>1:00 p. m.</span><span>4:00 p. m.</span></div>
               </div>
-              <div class="bubble out">Sí, ahí estaré</div>
-              <div class="bubble">✅ ¡Gracias por confirmar! Te esperamos hoy a las 4:00 p. m.</div>
+              <div class="bubble out">4:00 p. m.</div>
+              <div class="bubble">✅ ¡Listo, Ana! Tu cita con Carolina es hoy a las 4:00 p. m.</div>
               <div class="chat-time">3:40 p. m.</div>
-              <div class="bubble">
-                ⏰ Ana, tu turno con Carolina es en 20 minutos. ¿Cómo vas?
-                <div class="bubble-actions"><span>Voy en camino</span><span>Llego tarde</span><span>Cancelar</span></div>
-              </div>
+              <div class="bubble">⏰ Ana, tu cita con Carolina es en 20 minutos. ¿Cómo vas?</div>
               <div class="bubble out">Voy en camino</div>
-              <div class="bubble">👍 Listo, Carolina te espera.</div>
             </div>
           </div>
           <figcaption class="chat-note">Ejemplo de cómo se ve en WhatsApp</figcaption>
@@ -64,90 +68,252 @@
     <section class="section-alt">
       <div class="wrap">
         <h2>¿Te ha pasado?</h2>
-        <ul class="pains">
-          <li>Le guardaste la hora a un cliente que dijo “ya voy”, y nunca llegó.</li>
-          <li>Le dijiste que no a otra persona por guardar ese cupo, y se quedó vacío.</li>
-          <li>Se te va el día contestando WhatsApp en vez de atender a quien tienes al frente.</li>
-          <li>Tu cliente hizo el viaje y llegó cuando ya estabas ocupado, o encontró cerrado.</li>
-        </ul>
-        <p class="pains-close">Con Sillú abres el WhatsApp y cada cita está clara: quién viene, a qué hora y si ya viene en camino.</p>
+        <p class="section-lead">Estás atendiendo a alguien y el celular no para de sonar. Contestas cuando puedes, y a veces ya es tarde.</p>
+        <div class="pains-cols">
+          <div>
+            <h3>Las ventas se enfrían</h3>
+            <ul class="pains">
+              <li>Te preguntaron “¿cuánto vale?” mientras atendías. Cuando contestaste, ya habían apartado en otro lado.</li>
+              <li>Diste el precio, te dijeron “lo voy a pensar” y no volviste a saber de esa persona.</li>
+              <li>Te escribieron de noche o un domingo, y viste el mensaje al otro día.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Las citas se caen</h3>
+            <ul class="pains">
+              <li>Le guardaste la hora a un cliente que dijo “ya voy”, y nunca llegó.</li>
+              <li>Le dijiste que no a otra persona por guardar ese cupo, y se quedó vacío.</li>
+              <li>Tu cliente hizo el viaje y te encontró ocupado, o cerrado.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pains-close">No es que atiendas mal: es que no puedes atender y contestar al mismo tiempo. Sillú contesta, vende y aparta por ti, y te dice quién viene, a qué hora y si ya va en camino.</p>
       </div>
     </section>
 
-    <section>
+    <!-- 2. Los beneficios -->
+    <section id="beneficios">
       <div class="wrap">
-        <h2>Para quienes trabajan con citas</h2>
-        <ul class="who">
-          <li>Salones de belleza</li>
-          <li>Barberías</li>
-          <li>Uñas y pestañas</li>
-          <li>Spas y masajes</li>
-          <li>Centros de estética</li>
-          <li>Otros profesionales con citas</li>
-        </ul>
-        <p class="section-lead">Con un solo profesional o con todo un equipo: cada cliente sabe con quién va y cada persona ve lo suyo.</p>
+        <p class="kicker">Lo que cambia</p>
+        <h2>Menos mensajes sin responder, menos cupos vacíos, <em>más tranquilidad</em>.</h2>
+        <!-- Bento: tarjetas de distintos tamaños, cada una con un ejemplo pequeño de lo que pasa -->
+        <div class="bento">
+          <article class="bento-card bento-full">
+            <p class="bento-tag">Vende por ti</p>
+            <h3>Del “¿cuánto vale?” a la cita confirmada</h3>
+            <p>A quien pregunta le responde con la información de tu negocio, le muestra por qué le conviene y le aparta la cita en el mismo chat. Si le dicen “está caro” o “lo voy a pensar”, también sabe qué contestar.</p>
+            <div class="bento-talk" role="img" aria-label="Ejemplo: a una persona le parece caro el semipermanente; el asistente le muestra por qué le conviene, ella decide hacérselo a la 1:00 p. m. y queda con la cita apartada.">
+              <span>Uy, está como caro</span>
+              <span class="bento-talk-us">Te entiendo 😊 Como dura de 2 a 3 semanas, no te toca arreglártelas cada semana. ¿Te aparto un espacio?</span>
+              <span>Bueno, hoy a la 1</span>
+              <span class="bento-talk-us">✅ ¡Listo! Tu cita es hoy a la 1:00&nbsp;p.&nbsp;m.</span>
+            </div>
+          </article>
+          <article class="bento-card bento-big">
+            <p class="bento-tag">Sin adivinar</p>
+            <h3>Dejas de esperar a quien no llega</h3>
+            <p>Sabes quién confirmó, quién va en camino y quién no respondió.</p>
+            <ul class="bento-agenda" aria-label="Ejemplo de la agenda del día">
+              <li><span aria-hidden="true">✅</span> 3:00 · Juan <em>confirmó</em></li>
+              <li><span aria-hidden="true">🚶</span> 3:30 · Pedro <em>va en camino</em></li>
+              <li><span aria-hidden="true">❓</span> 5:00 · Ana <em>sin respuesta</em></li>
+            </ul>
+          </article>
+          <article class="bento-card bento-wide bento-accent">
+            <p class="bento-tag">Cupos de vuelta</p>
+            <h3>Recuperas cupos</h3>
+            <p>Si alguien no responde, el cupo se libera a tiempo para atender a otra persona.</p>
+            <p class="bento-slot"><s>5:00 p. m. · Ana</s> <strong>5:00 p. m. · Libre de nuevo</strong></p>
+          </article>
+          <article class="bento-card bento-dark">
+            <p class="bento-big-word">De noche<br><em>y los domingos</em></p>
+            <h3>Vendes sin estar pegado al celular</h3>
+            <p>Sillú contesta, resuelve dudas y aparta por ti.</p>
+          </article>
+          <article class="bento-card">
+            <p class="bento-icon" aria-hidden="true">🛵</p>
+            <h3>Tus clientes no pierden el viaje</h3>
+            <p>Antes de salir saben si los puedes atender y a qué hora.</p>
+          </article>
+          <article class="bento-card bento-wide">
+            <p class="bento-tag">Ninguna venta en el olvido</p>
+            <h3>Sabes a quién atender tú</h3>
+            <p>Si alguien quiere comprar algo sin cita o hablar contigo, te llega el aviso y queda en tu lista.</p>
+            <ul class="bento-agenda" aria-label="Ejemplo de la lista de interesados">
+              <li><span aria-hidden="true">🔔</span> Paula · bono de regalo <em>por atender</em></li>
+              <li><span aria-hidden="true">✅</span> Andrés · paquete <em>compró</em></li>
+            </ul>
+          </article>
+          <article class="bento-card bento-wide">
+            <p class="bento-tag">Sin perseguir a nadie</p>
+            <h3>Un solo recordatorio para quien se quedó callado</h3>
+            <p>Si alguien pregunta y deja de responder, Sillú le escribe una vez para ayudarle a decidir. Una, no diez.</p>
+            <p class="bento-voice">“Hola, Paula 😊 ¿Te quedó alguna duda del semipermanente?”</p>
+          </article>
+          <article class="bento-card bento-wide">
+            <p class="bento-tag">Sin aprender nada</p>
+            <h3>Tu equipo no aprende ninguna app</h3>
+            <p>Todo pasa por WhatsApp, con mensajes cortos o notas de voz.</p>
+            <p class="bento-voice"><span aria-hidden="true">🎤</span> “Marta, uñas a las 4”</p>
+          </article>
+          <article class="bento-card bento-wide">
+            <p class="bento-tag">Más visible</p>
+            <h3>Te encuentran más fácil</h3>
+            <p>Tu negocio tiene su propia página y un QR en la puerta. Quien llega por ahí escribe a tu WhatsApp, y Sillú lo atiende.</p>
+            <p class="bento-page"><span>tu-negocio</span> <strong>Pedir cita por WhatsApp</strong></p>
+          </article>
+        </div>
+        <p class="section-lead">Sirve para salones de belleza, barberías, uñas y pestañas, spas, centros de estética y otros profesionales con citas. Con un solo profesional o con todo un equipo.</p>
       </div>
     </section>
 
-    <section id="como-funciona" class="section-alt">
-      <div class="wrap">
-        <h2>Cómo funciona</h2>
-        <ol class="steps">
-          <li>
-            <h3>Se aparta la cita</h3>
-            <p>El profesional escribe “Ana a las 4”, o el cliente la pide por WhatsApp.</p>
-          </li>
-          <li>
-            <h3>Se confirma</h3>
-            <p>El cliente confirma con un botón. Si no responde, el asistente se lo recuerda.</p>
-          </li>
-          <li>
-            <h3>Se avisa antes</h3>
-            <p>Antes de la hora le pregunta cómo va. Si la cita es para otro día, se la recuerda la tarde anterior.</p>
-          </li>
-          <li>
-            <h3>Si no responde, se libera</h3>
-            <p>El cupo queda libre y el profesional se entera de una vez, para atender a otra persona.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+    <!-- Cómo funciona: el teléfono gira y la conversación avanza con el scroll (scrolly.js). Sin JavaScript, o con
+         "reducir movimiento", se ve todo quieto: los cuatro pasos y la conversación completa. -->
+    <section id="como-funciona" class="scrolly" data-scrolly>
+      <div class="scrolly-stage">
+        <div class="wrap scrolly-grid">
+          <div class="scrolly-text">
+            <h2>Cómo funciona</h2>
+            <ol class="scrolly-steps">
+              <li data-step="0">
+                <span class="scrolly-num">1</span>
+                <h3>Contesta y vende</h3>
+                <p>Le preguntan “¿cuánto vale?” y Sillú responde con tu información, resuelve dudas y recomienda.</p>
+              </li>
+              <li data-step="0.38">
+                <span class="scrolly-num">2</span>
+                <h3>Aparta la cita</h3>
+                <p>Ofrece las horas libres y la persona escoge con un botón. Tú también puedes: “Ana a las 4”.</p>
+              </li>
+              <li data-step="0.57">
+                <span class="scrolly-num">3</span>
+                <h3>Confirma y avisa antes</h3>
+                <p>Si la apartas tú, le pide confirmar. La recuerda la tarde anterior y, antes de la hora, pregunta cómo va.</p>
+              </li>
+              <li data-step="0.76">
+                <span class="scrolly-num">4</span>
+                <h3>Si no responde, libera el cupo</h3>
+                <p>El cupo queda libre y el profesional se entera de una vez, para atender a otra persona.</p>
+              </li>
+            </ol>
+          </div>
 
-    <section>
-      <div class="wrap">
-        <h2>Tu equipo no aprende ninguna app</h2>
-        <p class="section-lead">Cada profesional lo maneja con mensajes cortos o notas de voz, desde su propio WhatsApp.</p>
-        <div class="commands">
-          <div class="command"><q>Juan, en una hora</q><span>Aparta la cita y le pide confirmación al cliente.</span></div>
-          <div class="command"><q>Marta, uñas a las 4</q><span>Aparta la cita y bloquea lo que dura el servicio.</span></div>
-          <div class="command"><q>¿Quién viene?</q><span>Muestra las citas del día con su estado.</span></div>
-          <div class="command"><q>No llegó</q><span>Libera el cupo.</span></div>
-          <div class="command"><q>Hoy abro a las 2</q><span>Se lo responde a quien pregunte.</span></div>
-          <div class="command"><q>Cancela a Juan</q><span>Cancela la cita y le avisa al cliente con amabilidad.</span></div>
+          <div class="scrolly-visual" aria-hidden="true">
+            <div class="phone3d">
+              <div class="phone-face phone-front">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="wa-head">
+                    <img class="wa-avatar" src="favicon.png" alt="" width="36" height="36">
+                    <div class="wa-name">Tu negocio<small>en línea</small></div>
+                  </div>
+                  <div class="wa-body">
+                    <span class="wa-day">HOY</span>
+                    <div class="wa-msg out" data-show-at="0.2">Hola, ¿cuánto vale la limpieza facial?<span class="wa-meta">1:02 p. m. <span class="wa-ticks">✓✓</span></span></div>
+                    <div class="wa-msg" data-show-at="0.24">Vale $80.000 y dura una hora 😊 ¿Qué te gustaría mejorar de tu piel?<span class="wa-meta">1:02 p. m.</span></div>
+                    <div class="wa-msg out" data-show-at="0.29">La tengo muy reseca<span class="wa-meta">1:03 p. m. <span class="wa-ticks">✓✓</span></span></div>
+                    <div class="wa-msg" data-show-at="0.33">Entonces te conviene: incluye hidratación. ¿Para cuándo la quieres?<span class="wa-meta">1:03 p. m.</span></div>
+                    <div class="wa-msg out" data-show-at="0.38">Hoy en la tarde<span class="wa-meta">1:04 p. m. <span class="wa-ticks">✓✓</span></span></div>
+                    <div class="wa-msg" data-show-at="0.42">Con Valentina hay espacio hoy a las 2:30 p. m. o a las 4:00 p. m. ¿Cuál te sirve?<span class="phone-buttons"><span>2:30 p. m.</span><span>4:00 p. m.</span></span><span class="wa-meta">1:04 p. m.</span></div>
+                    <div class="wa-msg out" data-show-at="0.47">4:00 p. m.<span class="wa-meta">1:05 p. m. <span class="wa-ticks">✓✓</span></span></div>
+                    <div class="wa-msg" data-show-at="0.51">✅ ¡Listo, Laura! Tu cita con Valentina es hoy a las 4:00 p. m.<span class="wa-meta">1:05 p. m.</span></div>
+                    <div class="wa-msg" data-show-at="0.6">⏰ Laura, tu cita con Valentina es en 20 minutos. ¿Cómo vas?<span class="phone-buttons"><span>Voy en camino</span><span>Llego tarde</span></span><span class="wa-meta">3:40 p. m.</span></div>
+                    <div class="wa-msg out" data-show-at="0.67">Voy en camino<span class="wa-meta">3:41 p. m. <span class="wa-ticks">✓✓</span></span></div>
+                    <div class="wa-msg" data-show-at="0.71">👍 Listo, Valentina te espera.<span class="wa-meta">3:41 p. m.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-face phone-back">
+                <img src="favicon.png" alt="" width="96" height="96">
+                <span>Sillú</span>
+              </div>
+              <div class="phone-edge phone-edge-left"></div>
+              <div class="phone-edge phone-edge-right"></div>
+            </div>
+            <div class="scrolly-note" data-show-at="0.78">
+              <small>Mientras tanto, a Valentina le llega:</small>
+              ⌛ Pedro no llegó. Liberé la cita de las 3:00 p. m.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <section>
+      <div class="wrap">
+        <h2>Así lo manejan tú y tu equipo</h2>
+        <p class="section-lead">Cada profesional le escribe al asistente desde su propio WhatsApp, con mensajes cortos o notas de voz. Y cuando alguien quiere comprar o hablar contigo, te llega el aviso con el resumen.</p>
+        <div class="wa-chats">
+          <div class="wa">
+            <div class="wa-head">
+              <img class="wa-avatar" src="favicon.png" alt="" width="36" height="36">
+              <div class="wa-name">Asistente de tu negocio<small>en línea</small></div>
+            </div>
+            <div class="wa-body">
+              <span class="wa-day">HOY</span>
+              <div class="wa-msg out">Juan, en una hora<span class="wa-meta">2:00 p. m. <span class="wa-ticks" aria-hidden="true">✓✓</span></span></div>
+              <div class="wa-msg">Listo: Juan, hoy 3:00 p. m. Le pido confirmación.<span class="wa-meta">2:00 p. m.</span></div>
+              <div class="wa-msg out wa-voice">
+                <span class="wa-audio" role="img" aria-label="Nota de voz de 3 segundos"><span class="wa-play" aria-hidden="true">▶</span><span class="wa-wave" aria-hidden="true"></span><span class="wa-length">0:03</span></span>
+                <span class="wa-said">“Marta, uñas a las 4”</span>
+                <span class="wa-meta">2:05 p. m. <span class="wa-ticks" aria-hidden="true">✓✓</span></span>
+              </div>
+              <div class="wa-msg">Listo: Marta, Manicure tradicional, hoy de 4:00 a 5:00 p. m. Le pido confirmación.<span class="wa-meta">2:05 p. m.</span></div>
+              <div class="wa-msg out">¿Quién viene?<span class="wa-meta">2:30 p. m. <span class="wa-ticks" aria-hidden="true">✓✓</span></span></div>
+              <div class="wa-msg">Para hoy tienes 4 citas:<br>✅ 3:00 · Juan<br>🚶 3:30 · Pedro<br>⏳ 4:00 · Marta (por confirmar)<br>❓ 5:00 · Ana (sin respuesta)<span class="wa-meta">2:30 p. m.</span></div>
+            </div>
+          </div>
+          <div class="wa">
+            <div class="wa-head">
+              <img class="wa-avatar" src="favicon.png" alt="" width="36" height="36">
+              <div class="wa-name">Asistente de tu negocio<small>en línea</small></div>
+            </div>
+            <div class="wa-body">
+              <span class="wa-day">HOY</span>
+              <div class="wa-msg out">Hoy abro a las 2<span class="wa-meta">8:10 a. m. <span class="wa-ticks" aria-hidden="true">✓✓</span></span></div>
+              <div class="wa-msg">🕑 Listo, hoy abres a las 2:00 p. m. Se lo digo a quien pregunte.<span class="wa-meta">8:10 a. m.</span></div>
+              <div class="wa-msg">🔔 Alguien quiere comprar: Paula<br>Quiere un bono de regalo para su mamá, para este sábado.<br><br>Su último mensaje: “¿Cómo lo pago?”<br><span class="wa-link">Abrir el chat</span><span class="wa-meta">2:40 p. m.</span></div>
+              <div class="wa-msg out">Ana no llegó<span class="wa-meta">5:15 p. m. <span class="wa-ticks" aria-hidden="true">✓✓</span></span></div>
+              <div class="wa-msg">⌛ Ana no llegó. Liberé la cita de las 5:00 p. m.<span class="wa-meta">5:15 p. m.</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="wa-note">Ejemplos de cómo se ve en tu WhatsApp y en el de cada profesional</p>
+      </div>
+    </section>
+
+    <!-- 3. Los entregables -->
     <section id="que-recibes" class="section-alt">
       <div class="wrap">
         <h2>Todo lo que recibes</h2>
-        <p class="section-lead">No es solo un asistente: es lo que tu negocio necesita para que lo encuentren, le escriban y lleguen.</p>
+        <p class="section-lead">Es lo que tu negocio necesita para que lo encuentren, le escriban, se decidan y lleguen.</p>
         <div class="offer">
+          <article class="offer-group">
+            <h3>Tu vendedor en WhatsApp</h3>
+            <ul>
+              <li>Atiende a cada interesado con la información de tu negocio: servicios, precios, políticas y preguntas frecuentes.</li>
+              <li>Pregunta qué necesita, resuelve dudas como “está caro” o “lo voy a pensar”, y le aparta la cita cuando decide.</li>
+              <li>Si quiere algo sin cita o hablar con una persona, te avisa con un resumen y el enlace al chat.</li>
+              <li><strong>1 solo recordatorio</strong> a quien deja de responder. No persigue a nadie.</li>
+              <li>Tu lista de interesados: a quién debes atender tú, qué busca y cómo terminó.</li>
+            </ul>
+          </article>
           <article class="offer-group">
             <h3>Tu asistente de citas</h3>
             <ul>
-              <li>Tu propio WhatsApp de citas, con el nombre de tu negocio. El número es tuyo.</li>
-              <li>Aparta, confirma, recuerda y libera los cupos.</li>
-              <li>Responde si hay espacio, precios, dirección y horario.</li>
-              <li>Entiende lo que la gente escribe a su manera o dice en una nota de voz.</li>
+              <li><strong>En el mismo WhatsApp del vendedor,</strong> con el nombre de tu negocio. El número es tuyo.</li>
+              <li>Confirmación con botón para las citas que apartan tú y tu equipo, recordatorio si no responde y aviso antes de la hora.</li>
+              <li>Recordatorio la tarde anterior para las citas de otro día.</li>
+              <li>Respuestas al instante sobre espacio, precios, dirección y horario, también a notas de voz.</li>
             </ul>
           </article>
           <article class="offer-group">
             <h3>Tu página web</h3>
             <ul>
-              <li>Una página para tu negocio: servicios con precio y duración, horario y ubicación.</li>
-              <li>Un botón para pedir cita por WhatsApp.</li>
-              <li>Un código QR para poner en la puerta.</li>
+              <li><strong>1 página</strong> con tus servicios, precios, duración, horario y ubicación.</li>
+              <li>Galería con <strong>hasta 6 fotos</strong> de tu trabajo.</li>
+              <li>Un botón que lleva a tu WhatsApp, donde Sillú contesta y aparta la cita.</li>
+              <li><strong>1 código QR</strong> para poner en la puerta.</li>
             </ul>
           </article>
           <article class="offer-group">
@@ -155,95 +321,234 @@
             <ul>
               <li>Quién es cada cliente, qué servicio pidió y con quién se atendió.</li>
               <li>Si confirmó, canceló o llegó, y cómo calificó la visita.</li>
-              <li>Un resumen cada mes: citas confirmadas, canceladas y cupos recuperados.</li>
+              <li><strong>Tu panel en el celular:</strong> tus citas de hoy y de la semana, tus clientes y tu plan. Lo abres escribiendo “panel” al WhatsApp de tu negocio.</li>
+              <li><strong>1 resumen cada mes:</strong> citas confirmadas, canceladas y cupos recuperados.</li>
             </ul>
           </article>
           <article class="offer-group">
             <h3>Acompañamiento</h3>
             <ul>
-              <li>Instalación en persona: cargamos tus servicios, profesionales y horarios.</li>
-              <li>Le enseñamos a tu equipo a usarlo.</li>
+              <li><strong>Instalación en persona:</strong> cargamos todos tus servicios, profesionales y horarios.</li>
+              <li><strong>1 capacitación</strong> para que tu equipo lo use desde el primer día.</li>
               <li>Soporte por WhatsApp y cambios cuando los necesites.</li>
-              <li>Actualizaciones incluidas: cada mejora de Sillú te llega sin pagar de más, mientras tu servicio esté activo.</li>
+              <li>Todas las actualizaciones incluidas, mientras tu servicio esté activo.</li>
             </ul>
-          </article>
-          <article class="offer-group offer-extra">
-            <p class="offer-tag">Opcional</p>
-            <h3>Campañas en Facebook e Instagram</h3>
-            <ul>
-              <li>Montamos tus anuncios, con textos e imágenes de tu negocio, y los mostramos a gente cerca de ti, sin usar los datos de tus clientes.</li>
-              <li>Quien toca el anuncio llega a tu WhatsApp, donde el asistente aparta la cita.</li>
-              <li>Tú decides por cuántos días, y al final te damos un reporte: cuánta gente lo vio, cuántos escribieron y cuántas citas salieron.</li>
-            </ul>
-            <p class="offer-note">Es un paquete aparte y se acuerda antes de empezar. No prometemos un número fijo de clientes.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 4. El precio -->
     <section id="precio">
       <div class="wrap">
         <h2>Precio</h2>
+        <p class="section-lead">Un vendedor y un asistente de citas en un solo servicio, por un solo precio.</p>
         <div class="prices">
           <div class="price">
-            <h3>Instalación, una sola vez</h3>
-            <p class="price-value">$150.000</p>
-            <p>Tu WhatsApp de citas, tu página, el QR, la carga de tus servicios y la capacitación del equipo.</p>
+            <h3>Inscripción, una sola vez</h3>
+            <p class="price-value">$70.000</p>
+            <p>Tu asistente de citas y ventas, tu página, el QR, la instalación y la capacitación. Incluye 15 días de prueba con el asistente funcionando.</p>
           </div>
           <div class="price">
-            <h3>Mensualidad</h3>
+            <h3>Mensualidad, solo si te quedas</h3>
             <p class="price-value">$100.000</p>
-            <p>Con un profesional, más $30.000 por cada profesional adicional. Con 5 profesionales son $220.000 al mes.</p>
+            <p>Con un profesional, más $20.000 por cada profesional adicional. Con 5 profesionales son $180.000 al mes. Incluye el asistente de citas y el vendedor.</p>
           </div>
         </div>
         <div class="price-math">
           <h3>Hagamos cuentas</h3>
-          <p>Si cada cita te deja $30.000, con recuperar 4 citas al mes ya recibiste $120.000: más de lo que cuesta la mensualidad. Haz la cuenta con lo que cobras tú.</p>
+          <p>Si cada cita te deja $30.000, con 4 citas al mes que no se te escapen ya recibiste $120.000: más que la mensualidad con un profesional. Pueden ser cupos que recuperaste o personas que preguntaron y sí alcanzaron a apartar. Haz la cuenta con lo que cobras tú.</p>
         </div>
-        <ul class="price-notes">
-          <li>Sin permanencia.</li>
-          <li>Las actualizaciones vienen incluidas: no pagas de más por las mejoras.</li>
-          <li>La mensualidad empieza cuando el asistente automático esté activo en tu negocio.</li>
-          <li>Precios en pesos colombianos.</li>
-        </ul>
+
+        <!-- 5. La garantía -->
+        <div class="guarantee">
+          <p class="guarantee-badge" aria-hidden="true">🛡️</p>
+          <div>
+            <h3>Pruébalo 15 días antes de pagar la mensualidad</h3>
+            <p>Sillú atiende, vende y aparta citas en tu negocio, con tus clientes de verdad, durante 15 días. Si al final no te convence, no pagas la mensualidad y el asistente se apaga. Así de simple.</p>
+            <ul>
+              <li>Los 15 días cuentan desde que el asistente empieza a contestar en tu WhatsApp, no desde que pagas.</li>
+              <li>Lo único que arriesgas es la inscripción de $70.000, que paga el trabajo de dejar tu negocio listo. Esa no se devuelve.</li>
+              <li>Si te quedas, sigues sin permanencia: lo dejas cuando quieras.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section-alt">
+    <!-- 6. Los bonos -->
+    <section id="bonos" class="section-alt">
+      <div class="wrap">
+        <h2>Si te quedas, escoges un regalo de bienvenida</h2>
+        <div class="bonus-brand">
+          <img src="pautaya-logo.png" alt="PautaYa" width="1400" height="420">
+          <p>Cuando pagas tu primera mensualidad, nuestra agencia de publicidad en Facebook e Instagram te da uno de estos bonos:</p>
+        </div>
+        <div class="bonuses">
+          <article class="bonus">
+            <p class="bonus-icon" aria-hidden="true">🎯</p>
+            <h3>Publicidad para tu negocio</h3>
+            <p>Un plan Básico de publicidad en Facebook e Instagram, para que miles de personas de tu zona conozcan tu negocio. Quien toca el anuncio llega a tu WhatsApp, donde Sillú le contesta, le vende y le aparta la cita.</p>
+            <p class="bonus-price"><span>Vale <s>$159.900</s></span> <strong>Para ti: gratis</strong></p>
+          </article>
+          <article class="bonus">
+            <p class="bonus-icon" aria-hidden="true">📱</p>
+            <h3>Tus redes listas</h3>
+            <p>Si todavía no tienes Facebook ni Instagram, te los dejamos creados y configurados, a nombre de tu negocio, con foto de perfil y portada.</p>
+            <p class="bonus-price"><span>Vale <s>$99.900</s></span> <strong>Para ti: gratis</strong></p>
+          </article>
+          <article class="bonus">
+            <p class="bonus-icon" aria-hidden="true">⭐</p>
+            <h3>Presencia completa</h3>
+            <p>Tus redes listas, más un logo sencillo, tu perfil en Google Maps para que te encuentren cerca y 3 publicaciones para arrancar.</p>
+            <p class="bonus-price"><span>Vale <s>$199.900</s></span> <strong>Para ti: $99.900</strong></p>
+          </article>
+        </div>
+        <ul class="bonus-extras">
+          <li><strong>Y mientras sigas con Sillú:</strong> 10 % de descuento en todo <img class="pautaya-inline" src="pautaya-logo.png" alt="PautaYa" width="1400" height="420"></li>
+          <li><strong>Sin costo extra:</strong> tu página vestida de temporada (Navidad y las demás fechas del año), cuando la pidas.</li>
+        </ul>
+        <p class="bonus-note">Escoges un solo bono, al pagar tu primera mensualidad, y lo usas en los 30 días siguientes. La publicidad no promete un número fijo de clientes.</p>
+      </div>
+    </section>
+
+    <!-- 7. El precio otra vez: los bonos son de regalo -->
+    <section id="resumen">
+      <div class="wrap">
+        <h2>Arrancas por menos de lo que cuesta una página web</h2>
+        <div class="value-stack">
+          <div class="value-row"><span>Asistente de citas y ventas por WhatsApp, instalación en persona y capacitación</span><span>Incluido</span></div>
+          <div class="value-row"><span>Página web con galería y QR (una página así cuesta $99.900 en PautaYa)</span><span>Incluida</span></div>
+          <div class="value-row"><span>15 días de prueba con tus clientes de verdad</span><span>Incluidos</span></div>
+          <div class="value-row value-total"><span>Para empezar pagas</span><span>$70.000</span></div>
+        </div>
+        <p class="section-lead">Si te quedas, pagas $100.000 al mes y escoges tu bono de bienvenida, que vale hasta $159.900. Los bonos son un regalo de verdad: no suben tu mensualidad ni te obligan a comprar publicidad.</p>
+      </div>
+    </section>
+
+    <!-- Comparativa (solo datos comprobados en las páginas de cada empresa; actualizar si cambian, D58) -->
+    <section id="compara" class="section-alt">
+      <div class="wrap">
+        <h2>Compara antes de decidir</h2>
+        <p class="section-lead">Hay muchas agendas. Sillú además vende: atiende a quien apenas está preguntando, le resuelve las dudas y le aparta la cita. Y con las citas, esto es lo que hace diferente:</p>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">La mayoría de las agendas</th><th scope="col" class="compare-us">Sillú</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Cómo aparta una cita el profesional</th><td data-label="La mayoría de las agendas">Entra a una app o a un panel</td><td class="compare-us" data-label="Sillú">Escribe “Juan, en una hora” o manda una nota de voz por WhatsApp</td></tr>
+              <tr><th scope="row">Cuándo avisa</th><td data-label="La mayoría de las agendas">Recordatorios con un día o unas horas de anticipación</td><td class="compare-us" data-label="Sillú">Confirma al instante y le pregunta “¿cómo vas?” antes de la hora</td></tr>
+              <tr><th scope="row">Si el cliente no responde</th><td data-label="La mayoría de las agendas">Recuerda y te quedas esperando</td><td class="compare-us" data-label="Sillú">Libera el cupo y te avisa, para que atiendas a otra persona</td></tr>
+              <tr><th scope="row">Número y página</th><td data-label="La mayoría de las agendas">El número del programa o un enlace general</td><td class="compare-us" data-label="Sillú">Tu propio WhatsApp y tu propia página con QR</td></tr>
+              <tr><th scope="row">Quién lo deja funcionando</th><td data-label="La mayoría de las agendas">Lo configuras tú</td><td class="compare-us" data-label="Sillú">Lo instalamos en persona y capacitamos a tu equipo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="compare-title">Precio con 5 profesionales, al mes</h3>
+        <div class="compare-prices">
+          <div class="compare-price compare-price-us">
+            <p class="compare-name">Sillú</p>
+            <p class="compare-amount">$180.000</p>
+            <ul>
+              <li>Vendedor y asistente de citas, por mensajes y notas de voz</li>
+              <li>Recordatorios sin límite; Meta cobra aparte cada mensaje de WhatsApp</li>
+              <li>Página, QR e instalación en persona</li>
+            </ul>
+          </div>
+          <div class="compare-price">
+            <p class="compare-name">TurnIA</p>
+            <p class="compare-amount">$159.900 <small>+ IVA</small></p>
+            <ul>
+              <li>Hasta 300 citas al mes</li>
+              <li>Límite de mensajes según el plan; si se pasa, el asistente se apaga</li>
+              <li>Incluye lo que cobra Meta</li>
+            </ul>
+          </div>
+          <div class="compare-price">
+            <p class="compare-name">AgendaPro</p>
+            <p class="compare-amount"><small>desde</small> $144.000</p>
+            <ul>
+              <li>50 recordatorios por WhatsApp gratis al mes</li>
+              <li>Cada 50 recordatorios más: $12.000</li>
+            </ul>
+          </div>
+        </div>
+        <p class="compare-note">Precios normales publicados en las páginas de cada empresa, revisados el 19 de diciembre de 2026, sin promociones de lanzamiento. Pueden cambiar.</p>
+      </div>
+    </section>
+
+    <!-- 8. Las preguntas -->
+    <section>
       <div class="wrap">
         <h2>Preguntas</h2>
         <div class="faq">
+          <details>
+            <summary>¿Qué pasa si en los 15 días no me convence?</summary>
+            <p>No pagas la mensualidad y el asistente se apaga. La inscripción no se devuelve, porque paga el trabajo de dejar tu negocio listo.</p>
+          </details>
+          <details>
+            <summary>¿Hay algún costo aparte de la mensualidad?</summary>
+            <p>Sí, uno pequeño que no es de Sillú: WhatsApp (Meta) cobra los recordatorios que se envían cuando el cliente no ha escrito en las últimas 24 horas y, desde el mensaje 1.001 de cada mes, también las respuestas. Lo pagas directo a Meta con tu tarjeta. Desde enero de 2027 cada mensaje cuesta $7,36: un negocio con 300 citas al mes paga entre unos $8.000 y $15.500 al mes. Si además conversa con muchos interesados, paga un poco más por esas respuestas. Sillú no cobra nada por eso.</p>
+          </details>
+          <details>
+            <summary>¿Cuándo escojo mi bono de bienvenida?</summary>
+            <p>Cuando pagas tu primera mensualidad, al terminar la prueba. Desde ese día tienes 30 días para usarlo.</p>
+          </details>
+          <details>
+            <summary>¿Tengo que comprar publicidad?</summary>
+            <p>No. La publicidad con PautaYa es opcional y no cambia tu mensualidad. Si la quieres, como cliente de Sillú tienes 10 % de descuento.</p>
+          </details>
+          <details>
+            <summary>¿Pierdo mi WhatsApp Business?</summary>
+            <p>No. Puedes conectar tu número de siempre y seguir usando la app WhatsApp Business en tu celular, con tus chats y tus contactos: el asistente contesta en ese mismo número. Al conectarlo, WhatsApp Web y los demás dispositivos se desconectan y hay que volver a vincularlos. Si prefieres, también puede ser un número nuevo solo para Sillú. Te explicamos los detalles antes de instalar.</p>
+          </details>
           <details>
             <summary>¿Mis clientes o mi equipo tienen que instalar algo?</summary>
             <p>No. Todo pasa por WhatsApp. No hay app, usuario ni contraseña.</p>
           </details>
           <details>
-            <summary>¿Qué pasa si el cliente no responde?</summary>
+            <summary>¿Cómo sabe Sillú qué contestar?</summary>
+            <p>Con la información que cargamos al instalarlo: tus servicios, precios, horarios, políticas y preguntas frecuentes. Si le preguntan algo que no está ahí, te pasa el chat para que respondas tú.</p>
+          </details>
+          <details>
+            <summary>¿Y si alguien quiere hablar conmigo?</summary>
+            <p>Lo dice y Sillú te pasa el chat: te llega un aviso con el resumen y el enlace para escribirle, y el asistente deja de contestar en esa conversación mientras la atiendes. Desde el saludo les dice que es un asistente virtual.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si el cliente no confirma su cita?</summary>
             <p>El asistente se lo recuerda. Si sigue sin responder, libera el cupo y te avisa. Si prefieres guardarle la cita, respondes “mantener”.</p>
           </details>
           <details>
             <summary>¿Le escribe a gente que nunca me ha escrito?</summary>
-            <p>No. Si el cliente nunca le ha escrito a tu negocio, el asistente le da al profesional un mensaje con un enlace para que se lo reenvíe. Desde que el cliente responde, ya le puede escribir, y puede dejar de recibir mensajes cuando quiera escribiendo SALIR.</p>
+            <p>No. El vendedor solo atiende a quien ya te escribió, y si deja de responder le recuerda una sola vez. Para las citas que apartas tú, si el cliente nunca le ha escrito a tu negocio, el asistente le da al profesional un mensaje con un enlace para que se lo reenvíe. Desde que el cliente responde, ya le puede escribir, y puede dejar de recibir mensajes cuando quiera escribiendo SALIR.</p>
           </details>
           <details>
-            <summary>¿La inteligencia artificial decide sobre mis citas?</summary>
-            <p>No. Solo se usa para entender lo que la gente escribe o dice. Cuándo se confirma, se recuerda o se libera una cita lo deciden reglas fijas.</p>
+            <summary>¿La inteligencia artificial decide sobre mis precios o mis citas?</summary>
+            <p>No. Se usa para entender lo que la gente escribe o dice y para redactar las respuestas, solo con la información de tu negocio y revisadas antes de enviarse: cada precio que da tiene que estar en esa información. Cuándo se confirma, se recuerda o se libera una cita lo deciden reglas fijas.</p>
           </details>
           <details>
             <summary>¿Qué pasa con los datos de mis clientes?</summary>
-            <p>Se usan solo para manejar las citas y darte el registro de tu negocio. No se usan para publicidad ni se venden. El detalle está en la <a href="privacy.html">política de datos</a>.</p>
+            <p>Se usan solo para atenderlos, manejar las citas y darte el registro de tu negocio. No se usan para publicidad, no se venden y no se le pasan a PautaYa. El detalle está en la <a href="privacy.html">política de datos</a>.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cancelar cuando quiera?</summary>
+            <p>Sí. No hay permanencia: si deja de servirte, lo dejas.</p>
           </details>
         </div>
       </div>
     </section>
 
+    <!-- 9. La escasez (real: la instalación es en persona) -->
     <section class="closing">
       <div class="wrap">
-        <h2>Cada cupo que se queda vacío hoy, no vuelve mañana.</h2>
-        <p>Y el cliente que perdió el viaje puede que no regrese. Mientras lo piensas, esas horas se siguen perdiendo.</p>
-        <p>Estamos empezando con pocos negocios, porque la instalación la hacemos en persona.</p>
-        <a class="button" href="https://wa.me/573114893782?text=Hola%2C%20quiero%20instalar%20Sill%C3%BA%20en%20mi%20negocio">Quiero instalarlo en mi negocio</a>
-        <p class="closing-note">Sin permanencia: si no te sirve, lo dejas cuando quieras.</p>
+        <p class="offer-tag">Cupos de instalación limitados cada semana</p>
+        <h2>El cliente que hoy no alcanzas a contestar <em>le escribe a otro.</em></h2>
+        <p>Y el cupo que se queda vacío hoy no vuelve mañana. Mientras lo piensas, esos mensajes y esas horas se siguen perdiendo.</p>
+        <p>La instalación la hacemos en persona, así que cada semana tenemos cupos limitados. Se asignan por orden de llegada: quien escribe primero, arranca primero su prueba de 15 días. Si los de esta semana ya se llenaron, te apartamos uno para la siguiente.</p>
+        <a class="button" href="https://wa.me/573114893782?text=Hola%2C%20quiero%20un%20cupo%20para%20instalar%20Sill%C3%BA%20en%20mi%20negocio">Quiero mi cupo de esta semana</a>
+        <p class="closing-note">15 días de prueba incluidos · Sin permanencia</p>
       </div>
     </section>
   </main>

@@ -20,6 +20,8 @@
   --radius: 16px;
   --display: ui-rounded, "SF Pro Rounded", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Tipografía editorial para los títulos grandes: letras con serifa que ya trae cada aparato (no se descarga nada) */
+  --editorial: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 * {
@@ -52,8 +54,40 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+h1,
 h2 {
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-family: var(--editorial);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* La palabra que se destaca en un título va en cursiva y de color */
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 500;
+  color: #b8401f;
+}
+
+.hero h1 em,
+.scrolly h2 em,
+.closing h2 em {
+  color: var(--accent-light);
+}
+
+/* Etiqueta pequeña en mayúsculas encima de un título */
+.kicker {
+  margin-bottom: 10px;
+  color: #b8401f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 h3 {
@@ -72,8 +106,23 @@ p {
 
 /* ---------- Encabezado ---------- */
 
+/* Menú fijo arriba: al bajar se encoge y toma sombra (site.js) */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--brand);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  --header-pad: 8px;
+  --logo-h: 42px;
+  background: rgb(15 61 62 / 92%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(10px);
 }
 
 .site-header .wrap {
@@ -81,12 +130,24 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 14px;
+  padding-block: var(--header-pad, 14px);
+  transition: padding 0.25s ease;
 }
 
 .brand,
 .brand img {
   display: block;
+}
+
+.brand img {
+  width: auto;
+  height: var(--logo-h, 56px);
+  transition: height 0.25s ease;
+}
+
+/* Los enlaces del menú llevan a cada sección sin que el menú la tape */
+main [id] {
+  scroll-margin-top: calc(var(--header-h, 72px) + 12px);
 }
 
 .site-nav {
@@ -103,6 +164,35 @@ p {
 
 .site-nav a:not(.button):hover {
   text-decoration: underline;
+}
+
+/* La sección que se está viendo queda subrayada en el menú */
+.site-nav a.is-current {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+/* ---------- Secciones que aparecen al bajar (site.js) ---------- */
+
+.reveal,
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-stagger > * {
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.reveal.is-visible,
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: none;
 }
 
 .button {
@@ -157,11 +247,27 @@ a:focus-visible {
   font-size: clamp(2.25rem, 6.4vw, 3.75rem);
 }
 
+/* "las 24 horas, los 7 días." y "le escribe a otro." completos en su propio renglón */
+.hero h1 em,
+.closing h2 em {
+  display: block;
+}
+
 .hero-lead {
   margin-top: 20px;
   font-size: 1.1875rem;
   color: var(--on-brand);
   max-width: 34em;
+}
+
+/* Lo que duele, primero y con más fuerza; después, la salida */
+.hero-pain {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero-pain + .hero-lead {
+  margin-top: 14px;
 }
 
 .hero-actions {
@@ -296,6 +402,19 @@ section {
   border: 1px solid var(--line);
   font-size: 1.125rem;
   line-height: 1.45;
+}
+
+/* Dos columnas: lo que se pierde en las ventas y lo que se pierde en las citas */
+.pains-cols {
+  margin-top: 28px;
+  display: grid;
+  gap: 28px 18px;
+}
+
+.pains-cols .pains {
+  margin-top: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .pains-close {
@@ -515,6 +634,1033 @@ section {
   color: var(--muted);
 }
 
+/* ---------- Oferta: beneficios, garantía, bonos y resumen (D58) ---------- */
+
+/* Bento: tarjetas de distintos tamaños con títulos editoriales */
+.bento {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 190px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.bento-card h3 {
+  color: var(--ink);
+  font-family: var(--editorial);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.bento-tag {
+  color: #b8401f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bento-big h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+.bento-agenda {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.bento-agenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bento .bento-agenda em {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.bento-accent {
+  border-color: transparent;
+  background: var(--chat-out);
+}
+
+.bento-slot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-top: 8px;
+  font-size: 0.95rem;
+}
+
+.bento-slot strong {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.bento-dark {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.bento-dark h3 {
+  color: #fff;
+}
+
+.bento-big-word {
+  margin-bottom: auto;
+  color: #fff;
+  font-family: var(--editorial);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.bento .bento-big-word em {
+  color: var(--accent-light);
+  font-weight: 500;
+}
+
+.bento-icon {
+  margin-bottom: auto;
+  font-size: 2.2rem;
+}
+
+.bento-voice,
+.bento-page {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 8px;
+}
+
+.bento-voice {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #d9fdd3;
+  color: #111b21;
+  font-style: italic;
+}
+
+.bento-page span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.bento-page strong {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+/* "Vende por ti": la pregunta y la respuesta, como en un chat */
+.bento-talk {
+  margin-top: auto;
+  padding-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.bento-talk span {
+  justify-self: start;
+  max-width: 34ch;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bento-talk .bento-talk-us {
+  justify-self: end;
+  background: #d9fdd3;
+  color: #111b21;
+}
+
+@media (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-big,
+  .bento-full,
+  .bento-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 980px) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bento-big {
+    grid-row: span 2;
+  }
+
+  .bento-wide {
+    grid-column: span 2;
+  }
+
+  /* De lado a lado: el texto a la izquierda y la conversación a la derecha */
+  .bento-full {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 32px;
+  }
+
+  .bento-full .bento-talk {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 0;
+    padding: 0;
+    align-content: center;
+  }
+}
+
+.offer-group li strong {
+  color: var(--ink);
+}
+
+.guarantee {
+  margin-top: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 8px 18px;
+  background: var(--card);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+}
+
+.guarantee-badge {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.guarantee p {
+  margin: 8px 0 0;
+}
+
+.guarantee ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.guarantee li + li {
+  margin-top: 6px;
+}
+
+/* El logo de PautaYa (versión para fondo claro, de su carpeta marca/kit) */
+.bonus-brand {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 48em;
+  color: var(--muted);
+}
+
+.bonus-brand img {
+  width: 200px;
+  height: auto;
+  margin: -10px -14px -10px -24px;
+}
+
+.bonus-brand p {
+  flex: 1 1 22em;
+  margin: 0;
+}
+
+.pautaya-inline {
+  width: auto;
+  height: 2.4em;
+  margin: -0.7em -0.4em -0.7em -0.6em;
+  vertical-align: middle;
+}
+
+.bonuses {
+  margin-top: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.bonus {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.bonus p {
+  margin: 0;
+}
+
+.bonus-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.bonus .bonus-price {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--muted);
+}
+
+.bonus .bonus-price strong {
+  color: #b8401f;
+  font-family: var(--display);
+  font-size: 1.375rem;
+}
+
+.bonus-extras {
+  margin: 22px 0 0;
+  padding-left: 20px;
+}
+
+.bonus-extras li + li {
+  margin-top: 6px;
+}
+
+.bonus-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.value-stack {
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.value-row span:last-child {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #b8401f;
+}
+
+.value-total {
+  border-bottom: 0;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.value-total span:last-child {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.closing .offer-tag {
+  margin: 0 auto 16px;
+  color: var(--ink);
+}
+
+@media (min-width: 760px) {
+  .bonuses {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .guarantee {
+    grid-template-columns: auto 1fr;
+    padding: 28px;
+  }
+}
+
+/* ---------- Chats al estilo de WhatsApp ("Así lo maneja tu equipo") ---------- */
+
+.wa-chats {
+  margin-top: 28px;
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+.wa {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgb(11 42 43 / 10%);
+}
+
+.wa-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #008069;
+  color: #fff;
+}
+
+.wa-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.wa-name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wa-name small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.wa-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px 16px;
+  background-color: #efeae2;
+  background-image: radial-gradient(rgb(0 0 0 / 4%) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.wa-day {
+  align-self: center;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: #fff;
+  color: #54656f;
+  font-size: 0.75rem;
+}
+
+.wa-msg {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 6px 9px 4px;
+  border-radius: 0 8px 8px;
+  background: #fff;
+  color: #111b21;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 13%);
+}
+
+.wa-link {
+  color: #027eb5;
+  text-decoration: underline;
+}
+
+.wa-msg.out {
+  align-self: flex-end;
+  border-radius: 8px 0 8px 8px;
+  background: #d9fdd3;
+}
+
+.wa-meta {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
+  color: #667781;
+  font-size: 0.7rem;
+}
+
+.wa-ticks {
+  margin-left: 2px;
+  color: #53bdeb;
+  letter-spacing: -0.2em;
+}
+
+.wa-audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 190px;
+}
+
+.wa-play {
+  color: #54656f;
+  font-size: 1rem;
+}
+
+.wa-wave {
+  flex: 1;
+  height: 16px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #8696a0 0 2px, transparent 2px 5px);
+  opacity: 0.8;
+}
+
+.wa-length {
+  color: #667781;
+  font-size: 0.75rem;
+}
+
+.wa-said {
+  display: block;
+  margin-top: 2px;
+  color: #3b4a54;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.wa-note {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- "Cómo funciona": el teléfono que gira con el scroll (scrolly.js) ---------- */
+
+.scrolly {
+  padding-block: clamp(40px, 7vw, 72px);
+  background: radial-gradient(circle at 72% 45%, rgb(255 122 89 / 22%), transparent 55%), var(--brand);
+  color: #fff;
+}
+
+.scrolly-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.scrolly-text h2,
+.scrolly-steps h3 {
+  color: #fff;
+}
+
+.scrolly-steps {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.scrolly .scrolly-steps li {
+  position: relative;
+  padding-left: 52px;
+}
+
+.scrolly-num {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.scrolly-steps p {
+  margin: 6px 0 0;
+  color: var(--on-brand);
+}
+
+.scrolly-visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  perspective: 1400px;
+  padding-block: 12px;
+}
+
+.phone3d {
+  --phone-h: min(550px, 70vh);
+  --phone-w: calc(var(--phone-h) * 0.49);
+  --phone-depth: 16px;
+  position: relative;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  transform: rotateX(6deg) rotateY(-12deg);
+  transform-style: preserve-3d;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+.phone-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 42px;
+  backface-visibility: hidden;
+}
+
+.phone-front {
+  padding: 11px;
+  background: #0d1416;
+  box-shadow:
+    inset 0 0 0 2px #2a3436,
+    0 30px 60px rgb(0 0 0 / 35%);
+  transform: translateZ(calc(var(--phone-depth) / 2));
+}
+
+.phone-notch {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0d1416;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #efeae2;
+}
+
+.phone-screen .wa-head {
+  padding-top: 36px;
+}
+
+/* Como en WhatsApp: los mensajes nuevos quedan abajo y los viejos se corren hacia arriba */
+.phone-screen .wa-body {
+  flex: 1;
+  justify-content: flex-end;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.phone-screen .wa-msg,
+.phone-screen .wa-day {
+  flex-shrink: 0;
+}
+
+.phone-screen .wa-msg {
+  max-width: 88%;
+  font-size: 0.8rem;
+}
+
+.phone-buttons {
+  display: grid;
+  margin-top: 6px;
+}
+
+.phone-buttons span {
+  padding: 5px;
+  border-top: 1px solid #e9edef;
+  text-align: center;
+  color: #027eb5;
+  font-weight: 600;
+}
+
+.phone-back {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: linear-gradient(160deg, #1d4b4c, var(--brand-dark));
+  box-shadow: inset 0 0 0 2px #2a3436;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  transform: rotateY(180deg) translateZ(calc(var(--phone-depth) / 2));
+}
+
+.phone-back img {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+}
+
+.phone-edge {
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  width: var(--phone-depth);
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1a2224, #3b4648, #1a2224);
+}
+
+.phone-edge-left {
+  left: calc(var(--phone-depth) / -2);
+  transform: rotateY(-90deg);
+}
+
+.phone-edge-right {
+  right: calc(var(--phone-depth) / -2);
+  transform: rotateY(90deg);
+}
+
+.scrolly-note {
+  max-width: 300px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+}
+
+.scrolly-note small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Quieto (sin JavaScript o con "reducir movimiento"): teléfono más alto, para que quepa la conversación completa */
+.scrolly:not(.is-animated) .phone3d {
+  --phone-h: 960px;
+  --phone-w: 320px;
+}
+
+/* Con JavaScript: la sección se alarga y el escenario queda quieto mientras la persona baja */
+.scrolly.is-animated {
+  height: 420vh;
+  padding-block: 0;
+}
+
+.scrolly.is-animated .scrolly-stage {
+  position: sticky;
+  top: var(--header-h, 0px);
+  height: calc(100vh - var(--header-h, 0px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.scrolly.is-animated .scrolly-steps li {
+  opacity: 0.35;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.scrolly.is-animated .scrolly-steps li.is-active {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.scrolly.is-animated [data-show-at] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.scrolly.is-animated [data-show-at].is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Un mensaje que todavía no llega no ocupa espacio en el chat */
+.scrolly.is-animated .phone-screen [data-show-at] {
+  max-height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    max-height 0.35s ease,
+    padding 0.35s ease;
+}
+
+.scrolly.is-animated .phone-screen [data-show-at].is-shown {
+  max-height: 220px;
+  padding-block: 6px 4px;
+}
+
+@media (min-width: 920px) {
+  .scrolly-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* En el celular se ve un paso a la vez, encima del teléfono */
+@media (max-width: 919px) {
+  .scrolly.is-animated .scrolly-grid {
+    gap: 8px;
+  }
+
+  .scrolly.is-animated .scrolly-text h2 {
+    font-size: 1.6rem;
+  }
+
+  .scrolly.is-animated .scrolly-steps {
+    position: relative;
+    min-height: 118px;
+    margin-top: 10px;
+    display: block;
+  }
+
+  .scrolly.is-animated .scrolly-steps li {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+  }
+
+  .scrolly.is-animated .scrolly-steps li.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scrolly.is-animated .phone3d {
+    --phone-h: min(390px, 48vh);
+  }
+
+  .scrolly.is-animated .scrolly-note {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    width: min(280px, 90%);
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Comparativa ---------- */
+
+.compare-wrap {
+  margin-top: 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.compare {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: var(--card);
+}
+
+.compare th,
+.compare td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.compare thead th {
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+
+.compare tbody th {
+  width: 26%;
+  font-weight: 600;
+}
+
+.compare td {
+  color: var(--muted);
+}
+
+.compare .compare-us {
+  background: #fff4ef;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.compare thead .compare-us {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.compare tr:last-child th,
+.compare tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-title {
+  margin-top: 36px;
+}
+
+.compare-prices {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.compare-price {
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.compare-price-us {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.compare-price p {
+  margin: 0;
+}
+
+.compare-name {
+  font-weight: 600;
+}
+
+.compare-amount {
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.compare-amount small {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.compare-price ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.95rem;
+}
+
+.compare-price-us ul {
+  color: var(--on-brand);
+}
+
+.compare-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* En el celular, cada fila de la comparativa se vuelve una tarjeta, para que siempre se vea la columna de Sillú */
+@media (max-width: 639px) {
+  .compare-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .compare {
+    min-width: 0;
+    background: transparent;
+  }
+
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+
+  .compare tbody tr {
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .compare tbody th {
+    width: auto;
+    background: var(--paper);
+  }
+
+  .compare td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .compare tr:last-child th {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 760px) {
+  .wa-chats,
+  .compare-prices {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .compare-prices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ---------- Preguntas ---------- */
 
 .faq {
@@ -635,7 +1781,7 @@ section {
 /* ---------- Pantallas más grandes ---------- */
 
 @media (min-width: 760px) {
-  .pains,
+  .pains-cols,
   .prices,
   .commands,
   .offer {
@@ -644,6 +1790,16 @@ section {
 
   .offer-extra {
     grid-column: 1 / -1;
+  }
+
+  /* Con un número impar de grupos, el último ocupa todo el ancho */
+  .offer-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .offer-group:last-child:nth-child(odd) ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
   }
 }
 
